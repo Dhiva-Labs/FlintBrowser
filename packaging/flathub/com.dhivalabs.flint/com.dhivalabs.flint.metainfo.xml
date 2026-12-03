@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.dhivalabs.flint</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Flint</name>
+  <summary>Fast, private web browser with built-in ad blocking</summary>
+  <developer id="com.dhivalabs">
+    <name>Dhiva Labs</name>
+  </developer>
+  <description>
+    <p>
+      Flint is a fast, private desktop web browser with ad and tracker
+      blocking, secure DNS, turbo downloads and reader mode built in, and
+      zero telemetry.
+    </p>
+    <ul>
+      <li>Ad and tracker blocking with EasyList and EasyPrivacy, applied at the network level</li>
+      <li>Secure DNS (DNS-over-HTTPS) with a choice of resolvers</li>
+      <li>Turbo downloads: a multi-connection downloader with pause and resume</li>
+      <li>Reader mode, private windows, HTTPS-first browsing and session restore</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.dhivalabs.flint.desktop</launchable>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <keywords>
+    <keyword>browser</keyword>
+    <keyword>web</keyword>
+    <keyword>adblock</keyword>
+    <keyword>privacy</keyword>
+  </keywords>
+  <url type="homepage">https://github.com/Dhiva-Labs/FlintBrowser</url>
+  <url type="bugtracker">https://github.com/Dhiva-Labs/FlintBrowser/issues</url>
+  <url type="vcs-browser">https://github.com/Dhiva-Labs/FlintBrowser</url>
+  <url type="help">https://learn.dhivalabs.com/apps/flint-browser/</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffc46e</color>
+    <color type="primary" scheme_preference="dark">#7a3410</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The home page</caption>
+      <image>https://raw.githubusercontent.com/Dhiva-Labs/FlintBrowser/3d7362474366f568f82b3f27e72e26ed9deb18de/docs/home.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Browsing a website</caption>
+      <image>https://raw.githubusercontent.com/Dhiva-Labs/FlintBrowser/3d7362474366f568f82b3f27e72e26ed9deb18de/docs/browsing.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Settings for ad blocking and secure DNS</caption>
+      <image>https://raw.githubusercontent.com/Dhiva-Labs/FlintBrowser/3d7362474366f568f82b3f27e72e26ed9deb18de/docs/settings.png</image>
+    </screenshot>
+  </screenshots>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-07-23">
+      <url type="details">https://github.com/Dhiva-Labs/FlintBrowser/releases/tag/v1.0.0</url>
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

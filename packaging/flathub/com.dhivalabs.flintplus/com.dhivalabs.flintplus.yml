@@ -1,0 +1,64 @@
+id: com.dhivalabs.flintplus
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+# Electron's runtime libraries (NSS, libsecret, libnotify, ...) and zypak,
+# which runs Chromium's own sandbox inside the Flatpak sandbox.
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: flint-browser-plus
+separate-locales: false
+finish-args:
+  # Electron 43 picks Wayland natively where available, X11 otherwise.
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # A web browser with a BitTorrent client: network access (also for
+  # BitTorrent peers) and sound for pages and media.
+  - --share=network
+  - --socket=pulseaudio
+  # Downloads and torrents are saved straight to the Downloads folder (the
+  # browser's default download location); other files go through the file
+  # chooser portal.
+  - --filesystem=xdg-download
+  # Desktop notifications from websites (Electron talks to the notification
+  # server directly through libnotify).
+  - --talk-name=org.freedesktop.Notifications
+modules:
+  - name: flint-browser-plus
+    buildsystem: simple
+    build-commands:
+      # Prebuilt Electron app from the upstream GitHub release, built by the
+      # project's CI with electron-builder.
+      - cp -a flint /app/flint
+      # zypak replaces Chromium's setuid sandbox helper; a setuid file cannot
+      # be shipped in a Flatpak anyway.
+      - rm -f /app/flint/chrome-sandbox
+      - install -Dm755 flint-browser-plus.sh /app/bin/flint-browser-plus
+      - install -Dm644 com.dhivalabs.flintplus.desktop -t /app/share/applications
+      - install -Dm644 com.dhivalabs.flintplus.svg -t /app/share/icons/hicolor/scalable/apps
+      - install -Dm644 com.dhivalabs.flintplus.metainfo.xml -t /app/share/metainfo
+    sources:
+      - type: archive
+        url: https://github.com/Dhiva-Labs/FlintBrowser/releases/download/v1.0.0/flint-browser-plus-1.0.0-x64.tar.gz
+        sha256: ee066f30ba086b78d6bfa7f3676f4c2870467bb6a9ad2821de437e71e4dd2d01
+        dest: flint
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Dhiva-Labs/FlintBrowser/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "flint-browser-plus-" + $version + "-x64.tar.gz")
+            | .browser_download_url
+      - type: script
+        dest-filename: flint-browser-plus.sh
+        commands:
+          - exec zypak-wrapper /app/flint/flint-browser-plus "$@"
+      - type: file
+        path: com.dhivalabs.flintplus.desktop
+      - type: file
+        path: com.dhivalabs.flintplus.svg
+      - type: file
+        path: com.dhivalabs.flintplus.metainfo.xml

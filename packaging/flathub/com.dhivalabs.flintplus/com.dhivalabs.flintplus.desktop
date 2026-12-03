@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Flint Plus
+GenericName=Web Browser
+Comment=Fast, private web browser with ad blocking, BitTorrent and media tools
+Exec=flint-browser-plus %U
+Icon=com.dhivalabs.flintplus
+Terminal=false
+StartupNotify=true
+StartupWMClass=flint-browser-plus
+Categories=Network;WebBrowser;P2P;FileTransfer;
+Keywords=web;browser;internet;adblock;privacy;torrent;bittorrent;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/magnet;
