@@ -565,6 +565,11 @@ jobs:
           node-version: 22
           architecture: ${{ matrix.arch }}
 
+      - name: Check the pinned commit has this version and Electron
+        env:
+          FLINT_FULL_HISTORY: 1
+        run: node --test test/release.test.js
+
       - uses: snapcore/action-build@v1
         id: build
         with:

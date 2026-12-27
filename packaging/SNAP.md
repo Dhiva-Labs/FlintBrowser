@@ -13,7 +13,7 @@ instance; nothing compiled on a developer machine is shipped:
 
 1. `source: .` with `source-type: git` clones the repository, so host
    `node_modules/` and `dist/` never reach the build.
-2. `source-commit` pins **d0c4ee0**, the commit that bumped `package.json` to
+2. `source-commit` pins **6129c1d**, the commit that bumped `package.json` to
    1.1.0, so the snap holds the same code as the 1.1.0 release installers
    (and reports the same version). It is a hash and not the tag because the
    tag does not exist yet when the release pull request is built; that commit
