@@ -1,7 +1,7 @@
 {
   "name": "flint-browser",
   "productName": "Flint Browser",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Fast, private, batteries-included web browser by Dhiva Labs — built-in ad & tracker blocking, secure DNS, turbo downloads and reader mode.",
   "main": "src/main/main.js",
   "author": "Dhiva Labs <dhivakar1010@gmail.com>",
@@ -95,7 +95,7 @@
     }
   },
   "devDependencies": {
-    "electron": "^43.8.7",
+    "electron": "^45.8.2",
     "electron-builder": "^26.15.3",
     "png-to-ico": "^2.1.8",
     "sharp": "^0.35.3"

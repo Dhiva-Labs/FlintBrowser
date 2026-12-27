@@ -2,7 +2,28 @@
 
 All notable changes to Flint Browser. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - 2026-10-16
+## [1.1.0] - 2026-12-28
+
+This is the first release since 1.0.0, so it also carries everything listed under 1.0.1 below, which was prepared but not published.
+
+### Added
+
+- YouTube video ads are blocked, using uBlock Origin's filters and scriptlets.
+- Packages for Fedora, openSUSE and Arch, and a Flatpak bundle.
+- The shield button opens a panel with the blocked counts, a switch for the site, and "Clear cookies & site data".
+- Tabs can be dragged to reorder and muted; the toolbar shows page-load progress and the zoom level.
+
+### Changed
+
+- Updated Electron from 43 to 45.8.2 (Chromium 156).
+- Tabs restored from the last session load when they are first opened, so a large session starts faster.
+- Flint Plus asks before adding a torrent that a page supplied.
+
+### Fixed
+
+- The reload and stop icons no longer show at the same time.
+
+## [1.0.1] - 2026-10-16 (not published)
 
 ### Added
 

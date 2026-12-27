@@ -1,8 +1,17 @@
-@PKG@ (@VER@) noble; urgency=medium
+@PKG@ (@VER@) noble; urgency=high
+
+  * Update Electron to 45.8.2 (Chromium 156).
+  * Block YouTube video ads.
+  * Rework the tab strip, toolbar, shield panel and home page.
+  * Load restored tabs when they are first opened.
+
+ -- Dhivakar R <dhivakar1010@gmail.com>  Mon, 28 Dec 2026 10:00:00 +0530
+
+@PKG@ (1.0.0) noble; urgency=medium
 
   * Initial release of @NAME@: tabbed Chromium-based browser with built-in
     EasyList/EasyPrivacy ad and tracker blocking, DNS-over-HTTPS,
     multi-connection turbo downloads with pause/resume, reader mode,
     private windows, HTTPS-first mode, session restore and zero telemetry.
 
- -- Dhivakar R <dhivakar1010@gmail.com>  Wed, 23 Jul 2026 14:30:00 +0530
+ -- Dhivakar R <dhivakar1010@gmail.com>  Thu, 23 Jul 2026 14:30:00 +0530

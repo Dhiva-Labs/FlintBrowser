@@ -19,7 +19,7 @@ Center product (Store ID 9NPK7TQQ4S5M):
 | Publisher | `CN=0F69015A-AA5B-431D-970A-165099309E53` |
 | PublisherDisplayName | `Dhiva-Labs` |
 | Application Id | `FlintBrowser` (electron-builder rejects the hyphen in the identity name here) |
-| Version | `1.0.1.0`, from `package.json` version `1.0.1` (the Store requires the 4th field to be 0, and each submission must be higher than the one live: 1.0.0.0 was the first) |
+| Version | `1.1.0.0`, from `package.json` version `1.1.0` (the Store requires the 4th field to be 0, and each submission must be higher than the one live: 1.0.0.0 was the first) |
 | Capabilities | `internetClient`, plus `runFullTrust` which electron-builder always adds |
 | Target | Windows.Desktop 10.0.17763.0 and later, x64 and arm64 (one package each) |
 
@@ -78,7 +78,7 @@ package for its CPU.
 Check the result with the SDK's `makeappx`:
 
 ```powershell
-makeappx unpack /o /p dist\flint-browser-1.0.1-x64.appx /d dist\appx-unpacked
+makeappx unpack /o /p dist\flint-browser-1.1.0-x64.appx /d dist\appx-unpacked
 ```
 
 Look at `AppxManifest.xml` for the identity, capabilities and `Executable`
@@ -101,11 +101,13 @@ Windows builds.
 Microsoft Store policy 10.2.1 (policies version 7.20) allows browsers only on
 the Chromium or Gecko engine, and requires them to be no older than two major
 versions behind the upstream release, with security fixes patched promptly.
-Flint's Chromium is whatever the pinned Electron ships: Electron 43.2.0 is
-Chromium 150. When the Electron major is updated is therefore a Store
-compliance matter, not only a security one: submit a new package within about
-two Chromium releases (roughly eight weeks) of each Chromium stable release,
-or the listing can be pulled.
+Flint's Chromium is whatever the pinned Electron ships: Electron 45 is
+Chromium 156. When the Electron major is updated is therefore a Store
+compliance matter, not only a security one. Electron takes every fourth
+Chromium major or so, so a package can fall out of the window before the next
+Electron major is out: compare the two before each submission
+(<https://releases.electronjs.org> and <https://chromiumdash.appspot.com>), and
+submit each new Electron major as soon as it is stable.
 
 ## Not done yet
 
