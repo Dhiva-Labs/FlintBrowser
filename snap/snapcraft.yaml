@@ -16,7 +16,7 @@
 name: flint-browser
 title: Flint Browser
 base: core24
-version: '1.0.1'
+version: '1.1.0'
 summary: Fast, private web browser with built-in ad and tracker blocking
 description: |
   Flint is a fast, private desktop web browser by Dhiva Labs with ad and
@@ -117,8 +117,8 @@ parts:
     plugin: nil
     # A clean checkout from git, not the working tree, so no host-built
     # node_modules or dist/ can leak into the snap. The commit is the one
-    # that bumped package.json to this snap's version (1.0.1), so the
-    # snap's code is exactly what the 1.0.1 release installers are built
+    # that bumped package.json to this snap's version (1.1.0), so the
+    # snap's code is exactly what the 1.1.0 release installers are built
     # from. It is pinned by hash rather than by tag because the tag does not
     # exist yet when the release pull request is built, and it must stay
     # reachable from main (merge the release pull request with a merge
@@ -126,7 +126,7 @@ parts:
     # commit that bumps the version.
     source: .
     source-type: git
-    source-commit: 2c62a1e27204534bef2408ed444eef56ca10d00a
+    source-commit: 6129c1d7aed60c2a600b66c9b5f2f219694501b4
     build-snaps:
       # electron-builder 26 / @electron/rebuild need Node >= 22.12.
       - node/22/stable
